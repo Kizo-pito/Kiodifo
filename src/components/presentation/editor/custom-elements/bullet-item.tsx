@@ -122,7 +122,7 @@ const BulletItemDragHandle = React.memo(() => {
           </Button>
         </TooltipTrigger>
         <TooltipPortal>
-          <TooltipContent>Drag to move item</TooltipContent>
+          <TooltipContent>Kéo để di chuyển mục</TooltipContent>
         </TooltipPortal>
       </Tooltip>
     </TooltipProvider>

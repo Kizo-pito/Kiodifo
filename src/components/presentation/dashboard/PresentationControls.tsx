@@ -28,7 +28,7 @@ export function PresentationControls({
       <div>
         {shouldShowLabel && (
           <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-            Number of slides
+            Số lượng slide
           </label>
         )}
         <Select
@@ -36,12 +36,12 @@ export function PresentationControls({
           onValueChange={(v) => setNumSlides(Number(v))}
         >
           <SelectTrigger>
-            <SelectValue placeholder="Select number of slides" />
+            <SelectValue placeholder="Chọn số lượng slide" />
           </SelectTrigger>
           <SelectContent>
             {[1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 25, 30].map((num) => (
               <SelectItem key={num} value={String(num)}>
-                {num} slides
+                {num} slide{num > 1 ? "s" : ""}
               </SelectItem>
             ))}
           </SelectContent>
@@ -52,14 +52,15 @@ export function PresentationControls({
       <div>
         {shouldShowLabel && (
           <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-            Language
+            Ngôn ngữ
           </label>
         )}
         <Select value={language} onValueChange={setLanguage}>
           <SelectTrigger>
-            <SelectValue placeholder="Select language" />
+            <SelectValue placeholder="Chọn ngôn ngữ" />
           </SelectTrigger>
           <SelectContent>
+            <SelectItem value="vi">Tiếng Việt</SelectItem>
             <SelectItem value="en-US">English (US)</SelectItem>
             <SelectItem value="pt">Portuguese</SelectItem>
             <SelectItem value="es">Spanish</SelectItem>
@@ -80,30 +81,30 @@ export function PresentationControls({
       <div>
         {shouldShowLabel && (
           <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-            Page style
+            Kiểu trang
           </label>
         )}
         <Select value={pageStyle} onValueChange={setPageStyle}>
           <SelectTrigger>
             <div className="flex items-center gap-2">
               <Layout className="h-4 w-4" />
-              <SelectValue placeholder="Select page style" />
+              <SelectValue placeholder="Chọn kiểu trang" />
             </div>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="default">
               <div className="flex items-center gap-3">
-                <span>Default</span>
+                <span>Mặc định</span>
               </div>
             </SelectItem>
             <SelectItem value="traditional">
               <div className="flex items-center gap-3">
-                <span>Traditional</span>
+                <span>Truyền thống</span>
               </div>
             </SelectItem>
             <SelectItem value="tall">
               <div className="flex items-center gap-3">
-                <span>Tall</span>
+                <span>Cao</span>
               </div>
             </SelectItem>
           </SelectContent>

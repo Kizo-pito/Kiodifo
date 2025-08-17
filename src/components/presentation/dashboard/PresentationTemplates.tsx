@@ -17,7 +17,7 @@ export function PresentationTemplates() {
         <DialogHeader>
           <div className="flex items-center gap-3">
             <Zap className="h-6 w-6 text-primary" />
-            <DialogTitle className="text-2xl font-bold">Templates</DialogTitle>
+            <DialogTitle className="text-2xl font-bold">Mẫu có sẵn</DialogTitle>
           </div>
         </DialogHeader>
 
@@ -26,14 +26,14 @@ export function PresentationTemplates() {
             <Sparkles className="h-8 w-8 text-primary" />
           </div>
           <h3 className="mb-3 text-2xl font-bold text-gray-900 dark:text-white">
-            Coming Soon
+            Sắp ra mắt
           </h3>
           <p className="mb-6 max-w-md text-gray-600 dark:text-gray-400">
-            We&apos;re working on bringing you a collection of beautiful,
-            professionally designed templates. Stay tuned!
+            Chúng tôi đang nỗ lực mang đến cho bạn một bộ sưu tập các mẫu 
+            thiết kế đẹp và chuyên nghiệp. Hãy chờ đón nhé!
           </p>
           <Button variant="outline" onClick={() => setShowTemplates(false)}>
-            Got it
+            Đã hiểu
           </Button>
         </div>
       </DialogContent>

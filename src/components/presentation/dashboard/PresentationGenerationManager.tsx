@@ -104,7 +104,7 @@ export function PresentationGenerationManager() {
         }
       },
       onError: (error) => {
-        toast.error("Failed to generate outline: " + error.message);
+        toast.error("Không thể tạo dàn ý: " + error.message);
         resetGeneration();
 
         // Cancel any pending outline animation frame
@@ -203,7 +203,7 @@ export function PresentationGenerationManager() {
         }
       },
       onError: (error) => {
-        toast.error("Failed to generate presentation: " + error.message);
+        toast.error("Không thể tạo bài thuyết trình: " + error.message);
         resetGeneration();
         streamingParserRef.current.reset();
 
@@ -231,8 +231,8 @@ export function PresentationGenerationManager() {
           slidesRafIdRef.current = requestAnimationFrame(updateSlidesWithRAF);
         }
       } catch (error) {
-        console.error("Error processing presentation XML:", error);
-        toast.error("Error processing presentation content");
+        console.error("Lỗi xử lý XML bài thuyết trình:", error);
+        toast.error("Lỗi xử lý nội dung bài thuyết trình");
       }
     }
   }, [presentationCompletion]);

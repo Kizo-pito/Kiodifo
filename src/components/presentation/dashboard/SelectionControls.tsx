@@ -40,7 +40,7 @@ export function SelectionControls({
         className="gap-2"
       >
         <Check className="h-4 w-4" />
-        Select
+        Chọn
       </Button>
     );
   }
@@ -54,7 +54,7 @@ export function SelectionControls({
         className="gap-2"
       >
         <X className="h-4 w-4" />
-        Cancel
+        Hủy
       </Button>
 
       {selectedCount > 0 ? (
@@ -64,7 +64,7 @@ export function SelectionControls({
           onClick={onDeselectAll}
           className="gap-2"
         >
-          Deselect All ({selectedCount})
+          Bỏ chọn tất cả ({selectedCount})
         </Button>
       ) : (
         <Button
@@ -73,7 +73,7 @@ export function SelectionControls({
           onClick={onSelectAll}
           className="gap-2"
         >
-          Select All ({totalCount})
+          Chọn tất cả ({totalCount})
         </Button>
       )}
 
@@ -82,25 +82,24 @@ export function SelectionControls({
           <AlertDialogTrigger asChild>
             <Button variant="destructive" size="sm" className="gap-2">
               <Trash2 className="h-4 w-4" />
-              Delete ({selectedCount})
+              Xóa ({selectedCount})
             </Button>
           </AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+              <AlertDialogTitle>Bạn có hoàn toàn chắc chắn?</AlertDialogTitle>
               <AlertDialogDescription>
-                This action cannot be undone. This will permanently delete{" "}
-                {selectedCount} selected{" "}
-                {selectedCount === 1 ? "item" : "items"}.
+                Hành động này không thể hoàn tác. Điều này sẽ xóa vĩnh viễn{" "}
+                {selectedCount} mục đã chọn.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogCancel>Hủy</AlertDialogCancel>
               <AlertDialogAction
                 onClick={onDelete}
                 className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               >
-                Delete
+                Xóa
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>

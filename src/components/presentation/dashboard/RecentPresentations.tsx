@@ -87,7 +87,7 @@ export function RecentPresentations() {
     mutationFn: async (id: string) => {
       const result = await deletePresentations([id]);
       if (!result.success && !result.partialSuccess) {
-        throw new Error(result.message ?? "Failed to delete presentation");
+        throw new Error(result.message ?? "Không thể xóa bài thuyết trình");
       }
       return result;
     },
@@ -98,28 +98,28 @@ export function RecentPresentations() {
       await queryClient.invalidateQueries({ queryKey: ["recent-items"] });
       setDeleteDialogOpen(false);
       toast({
-        title: "Success",
-        description: "Presentation deleted successfully",
+        title: "Thành công",
+        description: "Đã xóa bài thuyết trình thành công",
       });
     },
     onError: (error) => {
-      console.error("Failed to delete presentation:", error);
+      console.error("Không thể xóa bài thuyết trình:", error);
       toast({
         variant: "destructive",
-        title: "Error",
-        description: "Failed to delete presentation",
+        title: "Lỗi",
+        description: "Không thể xóa bài thuyết trình",
       });
     },
   });
 
   const { mutate: renameMutation } = useMutation({
     mutationFn: async (params: { id: string; currentTitle: string }) => {
-      const newTitle = prompt("Enter new title", params.currentTitle || "");
+      const newTitle = prompt("Nhập tiêu đề mới", params.currentTitle || "");
       if (!newTitle) return null;
 
       const result = await updatePresentationTitle(params.id, newTitle);
       if (!result.success) {
-        throw new Error(result.message ?? "Failed to rename presentation");
+        throw new Error(result.message ?? "Không thể đổi tên bài thuyết trình");
       }
       return result;
     },
@@ -127,16 +127,16 @@ export function RecentPresentations() {
       await queryClient.invalidateQueries({ queryKey: ["presentations-all"] });
       await queryClient.invalidateQueries({ queryKey: ["recent-items"] });
       toast({
-        title: "Success",
-        description: "Presentation renamed successfully",
+        title: "Thành công",
+        description: "Đã đổi tên bài thuyết trình thành công",
       });
     },
     onError: (error) => {
-      console.error("Failed to rename presentation:", error);
+      console.error("Không thể đổi tên bài thuyết trình:", error);
       toast({
         variant: "destructive",
-        title: "Error",
-        description: "Failed to rename presentation",
+        title: "Lỗi",
+        description: "Không thể đổi tên bài thuyết trình",
       });
     },
   });
@@ -155,8 +155,8 @@ export function RecentPresentations() {
       if (!result.success) {
         toast({
           variant: "destructive",
-          title: "Error",
-          description: "Failed to update favorites",
+          title: "Lỗi",
+          description: "Không thể cập nhật yêu thích",
         });
         return;
       }
@@ -169,15 +169,15 @@ export function RecentPresentations() {
       });
 
       toast({
-        title: "Success",
-        description: "Favorite updated successfully",
+        title: "Thành công",
+        description: "Đã cập nhật yêu thích thành công",
       });
     },
     onError: () => {
       toast({
         variant: "destructive",
-        title: "Error",
-        description: "Failed to update favorites",
+        title: "Lỗi",
+        description: "Không thể cập nhật yêu thích",
       });
     },
   });
@@ -194,7 +194,7 @@ export function RecentPresentations() {
 
       if (!response.success) {
         throw new Error(
-          response.message ?? "Failed to check presentation status"
+          response.message ?? "Không thể kiểm tra trạng thái bài thuyết trình"
         );
       }
 
@@ -208,11 +208,11 @@ export function RecentPresentations() {
         router.push(`/presentation/generate/${presentation.id}`);
       }
     } catch (error) {
-      console.error("Failed to navigate:", error);
+      console.error("Không thể điều hướng:", error);
       toast({
         variant: "destructive",
-        title: "Error",
-        description: "Failed to open presentation",
+        title: "Lỗi",
+        description: "Không thể mở bài thuyết trình",
       });
     } finally {
       setIsNavigating(null);
@@ -230,7 +230,7 @@ export function RecentPresentations() {
           <div className="flex items-center gap-2">
             <Clock className="h-5 w-5 text-primary" />
             <h2 className="text-xl font-semibold text-foreground">
-              Recent Presentations
+              Bài thuyết trình gần đây
             </h2>
           </div>
           <Button
@@ -238,7 +238,7 @@ export function RecentPresentations() {
             disabled
             className="gap-2 text-primary hover:text-primary/80"
           >
-            View all
+            Xem tất cả
             <ChevronRight className="h-4 w-4" />
           </Button>
         </div>
@@ -285,7 +285,7 @@ export function RecentPresentations() {
   };
 
   const formatDate = (date: Date) => {
-    return new Date(date).toLocaleDateString(undefined, {
+    return new Date(date).toLocaleDateString("vi-VN", {
       month: "short",
       day: "numeric",
       year: "numeric",
@@ -302,7 +302,7 @@ export function RecentPresentations() {
         <div className="flex items-center gap-2">
           <Clock className="h-5 w-5 text-primary" />
           <h2 className="text-xl font-semibold text-foreground">
-            Recent Presentations
+            Bài thuyết trình gần đây
           </h2>
         </div>
         <Button
@@ -310,7 +310,7 @@ export function RecentPresentations() {
           onClick={handleViewAll}
           className="gap-2 text-primary hover:bg-primary/5 hover:text-primary"
         >
-          View all
+          Xem tất cả
           <ChevronRight className="h-4 w-4" />
         </Button>
       </div>
@@ -329,7 +329,7 @@ export function RecentPresentations() {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={presentation.thumbnailUrl}
-                  alt={presentation.title || "Presentation thumbnail"}
+                  alt={presentation.title || "Hình thu nhỏ bài thuyết trình"}
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               ) : (
@@ -352,13 +352,13 @@ export function RecentPresentations() {
               >
                 <h3 className="line-clamp-1 text-lg font-semibold text-foreground">
                   {isNavigating === presentation.id
-                    ? "Loading..."
-                    : presentation.title || "Untitled Presentation"}
+                    ? "Đang tải..."
+                    : presentation.title || "Bài thuyết trình không có tiêu đề"}
                 </h3>
                 <div className="flex items-center text-xs text-muted-foreground">
                   <Calendar className="mr-1 h-3.5 w-3.5" />
                   {isNavigating === presentation.id
-                    ? "Loading..."
+                    ? "Đang tải..."
                     : formatDate(presentation.updatedAt)}
                 </div>
               </div>
@@ -382,21 +382,21 @@ export function RecentPresentations() {
                     className="cursor-pointer"
                   >
                     <Pencil className="mr-2 h-4 w-4" />
-                    Rename
+                    Đổi tên
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     onClick={() => handleFavorite(presentation.id)}
                     className="cursor-pointer"
                   >
                     <Star className="mr-2 h-4 w-4" />
-                    Add to favorites
+                    Thêm vào yêu thích
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     onClick={() => handleDelete(presentation.id)}
                     className="cursor-pointer text-destructive"
                   >
                     <Trash2 className="mr-2 h-4 w-4" />
-                    Delete
+                    Xóa
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -408,14 +408,13 @@ export function RecentPresentations() {
       <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+            <AlertDialogTitle>Bạn có chắc chắn?</AlertDialogTitle>
             <AlertDialogDescription>
-              This action cannot be undone. This will permanently delete your
-              presentation.
+              Hành động này không thể hoàn tác. Bài thuyết trình của bạn sẽ bị xóa vĩnh viễn.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>Hủy</AlertDialogCancel>
             <AlertDialogAction
               onClick={() =>
                 selectedPresentationId &&
@@ -423,7 +422,7 @@ export function RecentPresentations() {
               }
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              Delete
+              Xóa
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

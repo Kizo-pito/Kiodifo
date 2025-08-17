@@ -60,12 +60,12 @@ export function SlideContainer({
     transition,
   };
 
-  const addNewSlide = (position: "before" | "after") => {
+  const themSlideMoi = (position: "before" | "after") => {
     const newSlide: PlateSlide = {
       content: [
         {
           type: "h1",
-          children: [{ text: "New Slide" }],
+          children: [{ text: "Slide Mới" }],
         },
       ],
       id: nanoid(),
@@ -78,7 +78,7 @@ export function SlideContainer({
     setSlides(updatedSlides);
   };
 
-  const deleteSlide = () => {
+  const xoaSlide = () => {
     const updatedSlides = [...slides];
     updatedSlides.splice(index, 1);
     setSlides(updatedSlides);
@@ -116,6 +116,7 @@ export function SlideContainer({
               size="icon"
               className="!size-8 cursor-grab rounded-full"
               {...listeners}
+              title="Kéo để di chuyển slide"
             >
               <GripVertical className="h-4 w-4" />
             </Button>
@@ -128,23 +129,24 @@ export function SlideContainer({
                   variant="ghost"
                   size="icon"
                   className="!size-8 rounded-full shadow-sm hover:text-destructive"
+                  title="Xóa slide"
                 >
                   <Trash className="h-4 w-4" />
                 </Button>
               </AlertDialogTrigger>
               <AlertDialogContent>
                 <AlertDialogHeader>
-                  <AlertDialogTitle>Delete Slide</AlertDialogTitle>
+                  <AlertDialogTitle>Xóa Slide</AlertDialogTitle>
                   <AlertDialogDescription>
-                    Are you sure you want to delete slide {index + 1}? This
-                    action cannot be undone.
+                    Bạn có chắc chắn muốn xóa slide {index + 1}? Hành động này
+                    không thể hoàn tác.
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogCancel>Hủy</AlertDialogCancel>
                   <AlertDialogAction asChild>
-                    <Button variant="destructive" onClick={deleteSlide}>
-                      Delete
+                    <Button variant="destructive" onClick={xoaSlide}>
+                      Xóa
                     </Button>
                   </AlertDialogAction>
                 </AlertDialogFooter>
@@ -162,7 +164,8 @@ export function SlideContainer({
             variant="outline"
             size="icon"
             className="h-8 w-8 rounded-full bg-background shadow-md"
-            onClick={() => addNewSlide("after")}
+            onClick={() => themSlideMoi("after")}
+            title="Thêm slide mới"
           >
             <Plus className="h-4 w-4" />
           </Button>
@@ -172,16 +175,17 @@ export function SlideContainer({
       {isPresenting && (
         <div className="absolute bottom-0.5 left-1 right-1 z-[1001]">
           <div className="flex h-1.5 w-full gap-1">
-            {slides.map((_, index) => (
+            {slides.map((_, slideIndex) => (
               <button
-                key={index}
+                key={slideIndex}
                 className={`h-full flex-1 rounded-full transition-all ${
-                  index === currentSlideIndex
+                  slideIndex === currentSlideIndex
                     ? "bg-primary shadow-sm"
                     : "bg-white/20 hover:bg-white/40"
                 }`}
-                onClick={() => setCurrentSlideIndex(index)}
-                aria-label={`Go to slide ${index + 1}`}
+                onClick={() => setCurrentSlideIndex(slideIndex)}
+                aria-label={`Chuyển đến slide ${slideIndex + 1}`}
+                title={`Slide ${slideIndex + 1}`}
               />
             ))}
           </div>

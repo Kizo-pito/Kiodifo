@@ -56,7 +56,7 @@ export function PresentationsSidebar() {
     mutationFn: async () => {
       const result = await deletePresentations(selectedPresentations);
       if (!result.success && !result.partialSuccess) {
-        throw new Error(result.message ?? "Failed to delete presentations");
+        throw new Error(result.message ?? "Không thể xóa bài thuyết trình");
       }
       return result;
     },
@@ -66,16 +66,16 @@ export function PresentationsSidebar() {
       deselectAllPresentations();
       toggleSelecting();
       toast({
-        title: "Success",
-        description: result.message || "Selected presentations deleted",
+        title: "Thành công",
+        description: result.message || "Đã xóa các bài thuyết trình đã chọn",
       });
     },
     onError: (error) => {
-      console.error("Failed to delete presentations:", error);
+      console.error("Không thể xóa bài thuyết trình:", error);
       toast({
         variant: "destructive",
-        title: "Error",
-        description: "Failed to delete presentations",
+        title: "Lỗi",
+        description: "Không thể xóa bài thuyết trình",
       });
     },
   });
@@ -130,7 +130,7 @@ export function PresentationsSidebar() {
         <div className="flex flex-col items-center justify-center gap-4 p-8">
           <FileX className="h-12 w-12 text-muted-foreground" />
           <p className="text-center text-sm text-muted-foreground">
-            Failed to load presentations
+            Không thể tải bài thuyết trình
           </p>
         </div>
       );
@@ -141,7 +141,7 @@ export function PresentationsSidebar() {
         <div className="flex flex-col items-center justify-center gap-4 p-8">
           <FileX className="h-12 w-12 text-muted-foreground" />
           <p className="text-center text-sm text-muted-foreground">
-            No presentations found
+            Không tìm thấy bài thuyết trình nào
           </p>
         </div>
       );
@@ -187,13 +187,13 @@ export function PresentationsSidebar() {
         <div className="p-6">
           <SheetHeader className="space-y-4">
             <SheetTitle className="flex items-center justify-between">
-              <span>Your Presentations</span>
+              <span>Bài thuyết trình của bạn</span>
             </SheetTitle>
 
             {!isSelecting && (
               <Button onClick={handleCreateNew} className="w-full">
                 <Plus className="mr-2 h-4 w-4" />
-                Create New Presentation
+                Tạo bài thuyết trình mới
               </Button>
             )}
             <div className="flex items-center justify-end">

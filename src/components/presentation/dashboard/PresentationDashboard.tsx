@@ -35,7 +35,7 @@ export function PresentationDashboard() {
 
   const handleGenerate = async () => {
     if (!presentationInput.trim()) {
-      toast.error("Please enter a topic for your presentation");
+      toast.error("Vui lòng nhập chủ đề cho bài thuyết trình của bạn");
       return;
     }
 
@@ -44,7 +44,7 @@ export function PresentationDashboard() {
 
     try {
       const result = await createEmptyPresentation(
-        presentationInput.substring(0, 50) || "Untitled Presentation"
+        presentationInput.substring(0, 50) || "Bài thuyết trình không có tiêu đề"
       );
 
       if (result.success && result.presentation) {
@@ -56,19 +56,19 @@ export function PresentationDashboard() {
         router.push(`/presentation/generate/${result.presentation.id}`);
       } else {
         setIsGeneratingOutline(false);
-        toast.error(result.message || "Failed to create presentation");
+        toast.error(result.message || "Không thể tạo bài thuyết trình");
       }
     } catch (error) {
       setIsGeneratingOutline(false);
-      console.error("Error creating presentation:", error);
-      toast.error("Failed to create presentation");
+      console.error("Lỗi khi tạo bài thuyết trình:", error);
+      toast.error("Không thể tạo bài thuyết trình");
     }
   };
 
   const handleCreateBlank = async () => {
     try {
       setIsGeneratingOutline(true);
-      const result = await createEmptyPresentation("Untitled Presentation");
+      const result = await createEmptyPresentation("Bài thuyết trình không có tiêu đề");
       if (result.success && result.presentation) {
         setCurrentPresentation(
           result.presentation.id,
@@ -77,12 +77,12 @@ export function PresentationDashboard() {
         router.push(`/presentation/generate/${result.presentation.id}`);
       } else {
         setIsGeneratingOutline(false);
-        toast.error(result.message || "Failed to create presentation");
+        toast.error(result.message || "Không thể tạo bài thuyết trình");
       }
     } catch (error) {
       setIsGeneratingOutline(false);
-      console.error("Error creating presentation:", error);
-      toast.error("Failed to create presentation");
+      console.error("Lỗi khi tạo bài thuyết trình:", error);
+      toast.error("Không thể tạo bài thuyết trình");
     }
   };
 
@@ -104,7 +104,7 @@ export function PresentationDashboard() {
                 className="gap-2"
               >
                 <Wand2 className="h-4 w-4" />
-                Generate Presentation
+                Tạo bài thuyết trình
               </Button>
               <Button
                 variant="outline"
@@ -112,7 +112,7 @@ export function PresentationDashboard() {
                 className="gap-2"
               >
                 <Plus className="h-4 w-4" />
-                Create Blank
+                Tạo bài trống
               </Button>
             </div>
           </div>
